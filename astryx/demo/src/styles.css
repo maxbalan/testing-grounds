@@ -1,0 +1,111 @@
+@import '@astryxdesign/theme-neutral/fonts.css';
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+
+/* Demo-only atmosphere. Everything interactive is an Astryx component. */
+:root {
+  --glow-a: #5b8cff;
+  --glow-b: #b45bff;
+  --glow-c: #19e3c0;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+/* perspective grid floor */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: auto -50% -10% -50%;
+  height: 70vh;
+  z-index: -2;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--glow-a) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--glow-a) 55%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: top;
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, transparent);
+  animation: floor 6s linear infinite;
+  opacity: 0.5;
+}
+
+/* aurora */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(40vw 30vw at 15% 10%, color-mix(in oklab, var(--glow-a) 35%, transparent), transparent 70%),
+    radial-gradient(35vw 28vw at 85% 20%, color-mix(in oklab, var(--glow-b) 32%, transparent), transparent 70%),
+    radial-gradient(40vw 30vw at 50% 100%, color-mix(in oklab, var(--glow-c) 22%, transparent), transparent 70%);
+  filter: blur(30px);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes floor { to { background-position: 0 64px; } }
+@keyframes drift { to { transform: translate3d(2%, 3%, 0) scale(1.08); } }
+
+.page {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 32px 24px 72px;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 11vw, 8.5rem) !important;
+  line-height: 0.95 !important;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  background: linear-gradient(100deg, var(--glow-c), var(--glow-a) 40%, var(--glow-b) 75%, var(--glow-c));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: sheen 8s linear infinite;
+  font-variant-numeric: tabular-nums;
+  min-height: 1em;
+}
+@keyframes sheen { to { background-position: -200% 0; } }
+
+.caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.85em;
+  margin-left: 0.08em;
+  vertical-align: -0.05em;
+  background: var(--glow-c);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.glass {
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: color-mix(in oklab, var(--color-background-card) 55%, transparent) !important;
+  border: 1px solid color-mix(in oklab, var(--glow-a) 28%, transparent) !important;
+  box-shadow: 0 0 0 1px color-mix(in oklab, #fff 4%, transparent) inset,
+    0 20px 60px -30px color-mix(in oklab, var(--glow-a) 60%, transparent);
+}
+
+.spark {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage::before, .stage::after, .hero-title, .caret { animation: none; }
+}
